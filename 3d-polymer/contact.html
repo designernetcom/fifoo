@@ -280,41 +280,105 @@ Kuruli, Tal. Khed, Dist - Pune 412 105.</h4>
             <div class="container">
                 <div class="contact__form-wrap contact__form-wrap-four">
                     <h3 class="title">Quick Contact Form</h3>
-                    <p>Feel Free to Our Contact & Hire us for Your Solution !!</p>
-                    <form id="contact-form" class="contact__form-two" action="https://html.themegenix.com/techzo/assets/mail.php" method="post">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-grp">
-                                    <input type="text" name="name" placeholder="Your Name*">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-grp">
-                                    <input type="email" name="email" placeholder="Email*">
-                                </div>
-                            </div>
-                            <!-- <div class="col-md-6">
-                                <div class="form-grp select-grp">
-                                    <select name="orderby" class="orderby">
-                                        <option value="Default sorting">Select Country *</option>
-                                        <option value="Sort by united states">united states</option>
-                                        <option value="Sort by united kingdom">United kingdom</option>
-                                        <option value="Sort by india">india</option>
-                                        <option value="Sort by germany">germany</option>
-                                    </select>
-                                </div>
-                            </div> -->
-                            <div class="col-md-6 col-lg-12">
-                                <div class="form-grp">
-                                    <input type="url" name="website" placeholder="Phone Number*">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="form-grp">
-                            <textarea name="message" placeholder="Write your message"></textarea>
-                        </div>
-                        <button type="submit" class="tg-btn">Send Us Message</button>
-                    </form>
+                    <p>Feel Free to Our Contact !!</p>
+                <form id="contact-form" class="contact__form-two" method="post">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="form-grp">
+        <input type="text" name="name" id="name" placeholder="Your Name*" />
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="form-grp">
+        <input type="email" name="email" id="email" placeholder="Email*" />
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-12">
+      <div class="form-grp">
+        <input type="text" name="phone" id="phone" placeholder="Phone Number*" />
+      </div>
+    </div>
+  </div>
+
+  <div class="form-grp">
+    <textarea name="message" id="message" placeholder="Write your message"></textarea>
+  </div>
+
+  <button type="submit" class="tg-btn">
+    <span class="btn-text">Send Us Message</span>
+  </button>
+</form>
+
+
+<script>
+$(document).ready(function () {
+  $('#contact-form').submit(function (e) {
+    e.preventDefault();
+
+    let name = $('#name').val().trim();
+    let email = $('#email').val().trim();
+    let phone = $('#phone').val().trim();
+    let message = $('#message').val().trim();
+
+    let nameRegex = /^[a-zA-Z\s]+$/;
+    let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!name.match(nameRegex)) {
+      Swal.fire('Invalid Name', 'Please enter a valid name', 'warning');
+      return;
+    }
+
+    if (!email.match(emailRegex)) {
+      Swal.fire('Invalid Email', 'Please enter a valid email', 'warning');
+      return;
+    }
+
+    if (phone === '') {
+      Swal.fire('Missing Phone', 'Please enter phone number', 'warning');
+      return;
+    }
+
+    if (message === '') {
+      Swal.fire('Empty Message', 'Please write your message', 'warning');
+      return;
+    }
+
+    $('.tg-btn').prop('disabled', true);
+    $('.btn-text').text('Sending...');
+
+    let formData = new FormData(this);
+
+    $.ajax({
+      url: "contact_mail.php",
+      type: "POST",
+      data: formData,
+      contentType: false,
+      processData: false,
+
+      success: function (res) {
+        if (res.trim() === "sent") {
+          Swal.fire('Sent 🚀', 'We will contact you soon!', 'success');
+          $('#contact-form')[0].reset();
+        } else {
+          Swal.fire('Error', res, 'error');
+        }
+
+        $('.tg-btn').prop('disabled', false);
+        $('.btn-text').text('Send Us Message');
+      },
+
+      error: function () {
+        Swal.fire('Server Error', 'Please try again later', 'error');
+        $('.tg-btn').prop('disabled', false);
+        $('.btn-text').text('Send Us Message');
+      }
+    });
+  });
+});
+</script>
+
                     <p class="ajax-response mb-0"></p>
                 </div>
             </div>
